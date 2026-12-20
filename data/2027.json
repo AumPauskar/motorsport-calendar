@@ -18,7 +18,416 @@
     "rounds": []
   },
   "MotoGP": {
-    "rounds": []
+    "season": "2027",
+    "round-duration": [
+      {
+        "FP1": 45,
+        "FP2": 30,
+        "FP3": 20,
+        "Sprint_Qualifying": 15,
+        "Qualifying_Q1": 15,
+        "Qualifying_Q2": 15
+      }
+    ],
+    "rounds": [
+
+      {
+        "round": -3,
+        "name": "Sepang Shakedown Test",
+        "type": "Shakedown",
+        "details": {
+          "Day1": null,
+          "Day2": null
+        },
+        "dates": ["2027-01-29", "2027-01-30"]
+      },
+      {
+        "round": -2,
+        "name": "Sepang Official Test",
+        "type": "Official Test",
+        "details": {
+          "Day1": null,
+          "Day2": null
+        },
+        "dates": ["2027-01-31", "2027-02-01"]
+      },
+      {
+        "round": -1,
+        "name": "Buriram Official Test",
+        "type": "Official Test",
+        "details": {
+          "Day1": null,
+          "Day2": null
+        },
+        "dates": ["2027-02-06", "2027-02-07"]
+      },
+      {
+        "name": "Valencia Test",
+        "type": "Post-season Test",
+        "details": {
+          "Day1": null
+        },
+        "dates": ["2026-12-01"]
+      },
+      {
+        "round": 1,
+        "name": "Thailand Grand Prix",
+        "details": {
+          "FP1": "2027-03-05T05:00:00Z",
+          "FP2": "2027-03-05T08:15:00Z",
+          "Sprint_Qualifying": "2027-03-05T09:00:00Z",
+          "FP3": "2027-03-06T04:30:00Z",
+          "Qualifying_Q1": "2027-03-06T05:00:00Z",
+          "Qualifying_Q2": "2027-03-06T05:25:00Z",
+          "Sprint": "2027-03-06T09:00:00Z",
+          "Race": "2027-03-07T08:00:00Z"
+        }
+      },
+      {
+        "round": 2,
+        "name": "Qatar Grand Prix",
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "Sprint_Qualifying": null,
+          "FP3": null,
+          "Qualifying_Q1": null,
+          "Qualifying_Q2": null,
+          "Sprint": "2027-03-13T17:00:00Z",
+          "Race": "2027-03-14T17:00:00Z"
+        }
+      },
+      {
+        "round": 3,
+        "name": "Brazilian Grand Prix",
+        "details": {
+          "FP1": "2027-04-02T15:00:00Z",
+          "FP2": "2027-04-02T18:15:00Z",
+          "Sprint_Qualifying": "2027-04-02T19:00:00Z",
+          "FP3": "2027-04-03T14:30:00Z",
+          "Qualifying_Q1": "2027-04-03T15:00:00Z",
+          "Qualifying_Q2": "2027-04-03T15:25:00Z",
+          "Sprint": "2027-04-03T19:00:00Z",
+          "Race": "2027-04-04T18:00:00Z"
+        }
+      },
+      {
+        "round": 4,
+        "name": "Argentine Grand Prix",
+        "details": {
+          "FP1": "2027-04-09T15:00:00Z",
+          "FP2": "2027-04-09T18:15:00Z",
+          "Sprint_Qualifying": "2027-04-09T19:00:00Z",
+          "FP3": "2027-04-10T14:30:00Z",
+          "Qualifying_Q1": "2027-04-10T15:00:00Z",
+          "Qualifying_Q2": "2027-04-10T15:25:00Z",
+          "Sprint": "2027-04-10T19:00:00Z",
+          "Race": "2027-04-11T18:00:00Z"
+        }
+      },
+      {
+        "round": 5,
+        "name": "United States Grand Prix",
+        "details": {
+          "FP1": "2027-04-23T17:00:00Z",
+          "FP2": "2027-04-23T20:15:00Z",
+          "Sprint_Qualifying": "2027-04-23T21:00:00Z",
+          "FP3": "2027-04-24T16:30:00Z",
+          "Qualifying_Q1": "2027-04-24T17:00:00Z",
+          "Qualifying_Q2": "2027-04-24T17:25:00Z",
+          "Sprint": "2027-04-24T21:00:00Z",
+          "Race": "2027-04-25T19:00:00Z"
+        }
+      },
+      {
+        "round": 6,
+        "name": "Spanish Grand Prix",
+        "details": {
+          "FP1": "2027-05-07T10:00:00Z",
+          "FP2": "2027-05-07T13:15:00Z",
+          "Sprint_Qualifying": "2027-05-07T14:00:00Z",
+          "FP3": "2027-05-08T09:30:00Z",
+          "Qualifying_Q1": "2027-05-08T10:00:00Z",
+          "Qualifying_Q2": "2027-05-08T10:25:00Z",
+          "Sprint": "2027-05-08T14:00:00Z",
+          "Race": "2027-05-09T13:00:00Z"
+        }
+      },
+      {
+        "round": 7,
+        "name": "French Grand Prix",
+        "details": {
+          "FP1": "2027-05-14T10:00:00Z",
+          "FP2": "2027-05-14T13:15:00Z",
+          "Sprint_Qualifying": "2027-05-14T14:00:00Z",
+          "FP3": "2027-05-15T09:30:00Z",
+          "Qualifying_Q1": "2027-05-15T10:00:00Z",
+          "Qualifying_Q2": "2027-05-15T10:25:00Z",
+          "Sprint": "2027-05-15T14:00:00Z",
+          "Race": "2027-05-16T13:00:00Z"
+        }
+      },
+      {
+        "round": 8,
+        "name": "Italian Grand Prix",
+        "details": {
+          "FP1": "2027-05-28T10:00:00Z",
+          "FP2": "2027-05-28T13:15:00Z",
+          "Sprint_Qualifying": "2027-05-28T14:00:00Z",
+          "FP3": "2027-05-29T09:30:00Z",
+          "Qualifying_Q1": "2027-05-29T10:00:00Z",
+          "Qualifying_Q2": "2027-05-29T10:25:00Z",
+          "Sprint": "2027-05-29T14:00:00Z",
+          "Race": "2027-05-30T13:00:00Z"
+        }
+      },
+      {
+        "round": 9,
+        "name": "Catalan Grand Prix",
+        "details": {
+          "FP1": "2027-06-11T10:00:00Z",
+          "FP2": "2027-06-11T13:15:00Z",
+          "Sprint_Qualifying": "2027-06-11T14:00:00Z",
+          "FP3": "2027-06-12T09:30:00Z",
+          "Qualifying_Q1": "2027-06-12T10:00:00Z",
+          "Qualifying_Q2": "2027-06-12T10:25:00Z",
+          "Sprint": "2027-06-12T14:00:00Z",
+          "Race": "2027-06-13T13:00:00Z"
+        }
+      },
+      {
+        "round": 10,
+        "name": "Dutch TT",
+        "details": {
+          "FP1": "2027-06-25T10:00:00Z",
+          "FP2": "2027-06-25T13:15:00Z",
+          "Sprint_Qualifying": "2027-06-25T14:00:00Z",
+          "FP3": "2027-06-26T09:30:00Z",
+          "Qualifying_Q1": "2027-06-26T10:00:00Z",
+          "Qualifying_Q2": "2027-06-26T10:25:00Z",
+          "Sprint": "2027-06-26T14:00:00Z",
+          "Race": "2027-06-27T14:00:00Z"
+        }
+      },
+      {
+        "round": 11,
+        "name": "German Grand Prix",
+        "details": {
+          "FP1": "2027-07-09T10:00:00Z",
+          "FP2": "2027-07-09T13:15:00Z",
+          "Sprint_Qualifying": "2027-07-09T14:00:00Z",
+          "FP3": "2027-07-10T09:30:00Z",
+          "Qualifying_Q1": "2027-07-10T10:00:00Z",
+          "Qualifying_Q2": "2027-07-10T10:25:00Z",
+          "Sprint": "2027-07-10T13:00:00Z",
+          "Race": "2027-07-11T12:00:00Z"
+        }
+      },
+      {
+        "round": 12,
+        "name": "Czech Grand Prix",
+        "details": {
+          "FP1": "2027-07-16T10:00:00Z",
+          "FP2": "2027-07-16T13:15:00Z",
+          "Sprint_Qualifying": "2027-07-16T14:00:00Z",
+          "FP3": "2027-07-17T09:30:00Z",
+          "Qualifying_Q1": "2027-07-17T10:00:00Z",
+          "Qualifying_Q2": "2027-07-17T10:25:00Z",
+          "Sprint": "2027-07-17T14:00:00Z",
+          "Race": "2027-07-18T14:00:00Z"
+        }
+      },
+      {
+        "round": 13,
+        "name": "British Grand Prix",
+        "details": {
+          "FP1": "2027-08-13T11:00:00Z",
+          "FP2": "2027-08-13T14:15:00Z",
+          "Sprint_Qualifying": "2027-08-13T15:00:00Z",
+          "FP3": "2027-08-14T10:30:00Z",
+          "Qualifying_Q1": "2027-08-14T11:00:00Z",
+          "Qualifying_Q2": "2027-08-14T11:25:00Z",
+          "Sprint": "2027-08-14T15:00:00Z",
+          "Race": "2027-08-15T14:00:00Z"
+        }
+      },
+      {
+        "round": 14,
+        "name": "Austrian Grand Prix",
+        "details": {
+          "FP1": "2027-08-27T10:00:00Z",
+          "FP2": "2027-08-27T13:15:00Z",
+          "Sprint_Qualifying": "2027-08-27T14:00:00Z",
+          "FP3": "2027-08-28T09:30:00Z",
+          "Qualifying_Q1": "2027-08-28T10:00:00Z",
+          "Qualifying_Q2": "2027-08-28T10:25:00Z",
+          "Sprint": "2027-08-28T14:00:00Z",
+          "Race": "2027-08-29T13:00:00Z"
+        }
+      },
+      {
+        "round": 15,
+        "name": "San Marino Grand Prix",
+        "details": {
+          "FP1": "2027-09-10T10:00:00Z",
+          "FP2": "2027-09-10T13:15:00Z",
+          "Sprint_Qualifying": "2027-09-10T14:00:00Z",
+          "FP3": "2027-09-11T09:30:00Z",
+          "Qualifying_Q1": "2027-09-11T10:00:00Z",
+          "Qualifying_Q2": "2027-09-11T10:25:00Z",
+          "Sprint": "2027-09-11T13:00:00Z",
+          "Race": "2027-09-12T12:00:00Z"
+        }
+      },
+      {
+        "round": 16,
+        "name": "Aragon Grand Prix",
+        "details": {
+          "FP1": "2027-09-17T10:00:00Z",
+          "FP2": "2027-09-17T13:15:00Z",
+          "Sprint_Qualifying": "2027-09-17T14:00:00Z",
+          "FP3": "2027-09-18T09:30:00Z",
+          "Qualifying_Q1": "2027-09-18T10:00:00Z",
+          "Qualifying_Q2": "2027-09-18T10:25:00Z",
+          "Sprint": "2027-09-18T14:00:00Z",
+          "Race": "2027-09-19T13:00:00Z"
+        }
+      },
+      {
+        "round": 17,
+        "name": "Portuguese Grand Prix",
+        "details": {
+          "FP1": "2027-10-01T11:00:00Z",
+          "FP2": "2027-10-01T14:15:00Z",
+          "Sprint_Qualifying": "2027-10-01T15:00:00Z",
+          "FP3": "2027-10-02T10:30:00Z",
+          "Qualifying_Q1": "2027-10-02T11:00:00Z",
+          "Qualifying_Q2": "2027-10-02T11:25:00Z",
+          "Sprint": "2027-10-02T15:00:00Z",
+          "Race": "2027-10-03T14:00:00Z"
+        }
+      },
+      {
+        "round": 18,
+        "name": "Japanese Grand Prix",
+        "details": {
+          "FP1": "2027-10-15T03:00:00Z",
+          "FP2": "2027-10-15T06:15:00Z",
+          "Sprint_Qualifying": "2027-10-15T07:00:00Z",
+          "FP3": "2027-10-16T02:30:00Z",
+          "Qualifying_Q1": "2027-10-16T03:00:00Z",
+          "Qualifying_Q2": "2027-10-16T03:25:00Z",
+          "Sprint": "2027-10-16T06:00:00Z",
+          "Race": "2027-10-17T05:00:00Z"
+        }
+      },
+      {
+        "round": 19,
+        "name": "Malaysian Grand Prix",
+        "details": {
+          "FP1": "2027-10-22T04:00:00Z",
+          "FP2": "2027-10-22T07:15:00Z",
+          "Sprint_Qualifying": "2027-10-22T08:00:00Z",
+          "FP3": "2027-10-23T03:30:00Z",
+          "Qualifying_Q1": "2027-10-23T04:00:00Z",
+          "Qualifying_Q2": "2027-10-23T04:25:00Z",
+          "Sprint": "2027-10-23T08:00:00Z",
+          "Race": "2027-10-24T07:00:00Z"
+        }
+      },
+      {
+        "round": 20,
+        "name": "Indonesian Grand Prix",
+        "details": {
+          "FP1": "2027-10-29T04:00:00Z",
+          "FP2": "2027-10-29T07:15:00Z",
+          "Sprint_Qualifying": "2027-10-29T08:00:00Z",
+          "FP3": "2027-10-30T03:30:00Z",
+          "Qualifying_Q1": "2027-10-30T04:00:00Z",
+          "Qualifying_Q2": "2027-10-30T04:25:00Z",
+          "Sprint": "2027-10-30T08:00:00Z",
+          "Race": "2027-10-31T07:00:00Z"
+        }
+      },
+      {
+        "round": 21,
+        "name": "Australian Grand Prix",
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "Sprint_Qualifying": null,
+          "FP3": null,
+          "Qualifying_Q1": null,
+          "Qualifying_Q2": null,
+          "Sprint": "2027-11-13T07:00:00Z",
+          "Race": "2027-11-14T06:00:00Z"
+        }
+      },
+      {
+        "round": 22,
+        "name": "Valencia Grand Prix",
+        "details": {
+          "FP1": "2027-11-26T11:00:00Z",
+          "FP2": "2027-11-26T14:15:00Z",
+          "Sprint_Qualifying": "2027-11-26T15:00:00Z",
+          "FP3": "2027-11-27T10:30:00Z",
+          "Qualifying_Q1": "2027-11-27T11:00:00Z",
+          "Qualifying_Q2": "2027-11-27T11:25:00Z",
+          "Sprint": "2027-11-27T15:00:00Z",
+          "Race": "2027-11-28T14:00:00Z"
+        }
+      }
+    ],
+    "testing": [
+      {
+        "name": "Valencia Test",
+        "type": "Post-season Test",
+        "date": "2026-12-01",
+        "circuit": "Circuit Ricardo Tormo",
+        "details": {
+          "Test": null
+        }
+      },
+      {
+        "name": "Sepang Shakedown Test",
+        "type": "Shakedown",
+        "circuit": "Sepang International Circuit",
+        "details": {
+          "Day1": null,
+          "Day2": null
+        },
+        "dates": [
+          "2027-01-29",
+          "2027-01-30"
+        ]
+      },
+      {
+        "name": "Sepang Official Test",
+        "type": "Official Test",
+        "circuit": "Sepang International Circuit",
+        "details": {
+          "Day1": null,
+          "Day2": null
+        },
+        "dates": [
+          "2027-01-31",
+          "2027-02-01"
+        ]
+      },
+      {
+        "name": "Buriram Official Test",
+        "type": "Official Test",
+        "circuit": "Chang International Circuit",
+        "details": {
+          "Day1": null,
+          "Day2": null
+        },
+        "dates": [
+          "2027-02-06",
+          "2027-02-07"
+        ]
+      }
+    ]
   },
   "Moto2": {
     "feeder": true,
