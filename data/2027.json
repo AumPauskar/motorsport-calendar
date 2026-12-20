@@ -267,5 +267,188 @@
         }
       }
     ]
+  },
+  "IMSA": {
+    "season": "2027",
+    "championship": "WeatherTech SportsCar Championship",
+    "rounds": [
+      {
+        "round": 0,
+        "name": "Roar Before the Rolex 24",
+        "type": "Testing",
+        "location": "Daytona International Speedway",
+        "details": {
+          "Session 1": "2027-01-23T14:55:00Z",
+          "Session 2": "2027-01-23T19:40:00Z",
+          "Session 3": "2027-01-23T23:15:00Z",
+          "Session 4": "2027-01-24T15:20:00Z",
+          "Session 5": "2027-01-24T19:30:00Z",
+          "Session 6": "2027-01-24T20:30:00Z"
+        },
+        "session-duration": {
+          "Session 1": 135,
+          "Session 2": 60,
+          "Session 3": 120,
+          "Session 4": 120,
+          "Session 5": 60,
+          "Session 6": 60
+        }
+      },
+      {
+        "round": 1,
+        "name": "Rolex 24 at Daytona",
+        "location": "Daytona International Speedway",
+        "details": {
+          "FP1": "2027-01-28T14:55:00Z",
+          "Qualifying GTD": "2027-01-28T19:10:00Z",
+          "Qualifying GTD PRO": "2027-01-28T19:30:00Z",
+          "Qualifying LMP2": "2027-01-28T19:50:00Z",
+          "Qualifying GTP": "2027-01-28T20:10:00Z",
+          "FP2": "2027-01-28T23:15:00Z",
+          "FP3 Bronze": "2027-01-29T16:05:00Z",
+          "FP3": "2027-01-29T16:20:00Z",
+          "Race": "2027-01-30T18:40:00Z"
+        },
+        "session-duration": {
+          "FP1": 90,
+          "Qualifying GTD": 15,
+          "Qualifying GTD PRO": 15,
+          "Qualifying LMP2": 15,
+          "Qualifying GTP": 15,
+          "FP2": 90,
+          "FP3 Bronze": 15,
+          "FP3": 60,
+          "Race": 1440
+        }
+      },
+      {
+        "round": 2,
+        "name": "Mobil 1 Twelve Hours of Sebring",
+        "event-dates": ["2027-03-17", "2027-03-20"],
+        "race-duration": 720,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "FP3": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 3,
+        "name": "Acura Grand Prix of Long Beach",
+        "event-dates": ["2027-04-16", "2027-04-17"],
+        "race-duration": 100,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 4,
+        "name": "WeatherTech Raceway Laguna Seca",
+        "event-dates": ["2027-04-30", "2027-05-02"],
+        "race-duration": 160,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 5,
+        "name": "Chevrolet Detroit Sports Car Classic",
+        "event-dates": ["2027-06-04", "2027-06-05"],
+        "race-duration": 100,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 6,
+        "name": "Sahlen's Six Hours of The Glen",
+        "event-dates": ["2027-06-24", "2027-06-27"],
+        "race-duration": 360,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "FP3": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 7,
+        "name": "Chevrolet Grand Prix",
+        "location": "Canadian Tire Motorsport Park",
+        "event-dates": ["2027-07-09", "2027-07-11"],
+        "race-duration": 160,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 8,
+        "name": "Motul SportsCar Endurance Grand Prix",
+        "location": "Road America",
+        "event-dates": ["2027-08-05", "2027-08-08"],
+        "race-duration": 360,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "FP3": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 9,
+        "name": "Michelin GT Challenge at VIR",
+        "event-dates": ["2027-08-20", "2027-08-22"],
+        "race-duration": 160,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 10,
+        "name": "TireRack.com Battle on the Bricks",
+        "location": "Indianapolis Motor Speedway",
+        "event-dates": ["2027-09-17", "2027-09-19"],
+        "race-duration": 160,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 11,
+        "name": "Motul Petit Le Mans",
+        "location": "Michelin Raceway Road Atlanta",
+        "event-dates": ["2027-10-06", "2027-10-09"],
+        "race-duration": 600,
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "FP3": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      }
+    ]
   }
 }
