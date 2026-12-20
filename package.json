@@ -9,10 +9,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@heroui/react": "^3.2.9",
+    "@heroui/styles": "^3.2.9",
+    "@tailwindcss/vite": "^4.3.5",
+    "html-to-image": "^1.11.13",
     "html2canvas": "^1.4.1",
     "lucide-react": "^1.53.0",
     "react": "latest",
     "react-dom": "latest",
+    "tailwindcss": "^4.3.5",
     "vite": "latest"
   }
 }
