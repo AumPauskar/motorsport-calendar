@@ -1,0 +1,271 @@
+{
+  "Formula 1": {
+    "rounds": []
+  },
+  "Formula 2": {
+    "feeder": true,
+    "parent": "Formula 1",
+    "rounds": []
+  },
+  "Formula 3": {
+    "feeder": true,
+    "parent": "Formula 1",
+    "rounds": []
+  },
+  "F1 Academy": {
+    "feeder": true,
+    "parent": "Formula 1",
+    "rounds": []
+  },
+  "MotoGP": {
+    "rounds": []
+  },
+  "Moto2": {
+    "feeder": true,
+    "parent": "MotoGP",
+    "rounds": []
+  },
+  "Moto3": {
+    "feeder": true,
+    "parent": "MotoGP",
+    "rounds": []
+  },
+  "Harley-Davidson Baggers": {
+    "feeder": true,
+    "parent": "MotoGP",
+    "rounds": []
+  },
+  "Red Bull Rookies": {
+    "feeder": true,
+    "parent": "MotoGP",
+    "rounds": []
+  },
+  "Formula E": {
+    "season": "2026-2027",
+    "round-duration": [
+      {
+        "FP": 45,
+        "Qualifying": 70,
+        "Race": 60,
+        "E-Prix Unleashed": 45
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "name": "Mexico City E-Prix",
+        "date": "2027-01-16",
+        "details": {
+          "FP1": "2027-01-15T22:15:00Z",
+          "FP2": "2027-01-16T13:30:00Z",
+          "Qualifying": "2027-01-16T16:00:00Z",
+          "Race": "2027-01-16T21:05:00Z"
+        }
+      },
+      {
+        "round": 2,
+        "name": "Austin E-Prix",
+        "date": "2027-02-06",
+        "details": {
+          "FP1": "2027-02-05T22:15:00Z",
+          "FP2": "2027-02-06T13:30:00Z",
+          "Qualifying": "2027-02-06T16:00:00Z",
+          "Race": "2027-02-06T21:00:00Z"
+        }
+      },
+      {
+        "round": 3,
+        "name": "Miami E-Prix",
+        "date": "2027-02-20",
+        "details": {
+          "FP1": "2027-02-19T21:15:00Z",
+          "FP2": "2027-02-20T12:30:00Z",
+          "Qualifying": "2027-02-20T15:00:00Z",
+          "Race": "2027-02-20T20:00:00Z"
+        }
+      },
+      {
+        "round": 4,
+        "name": "São Paulo E-Prix",
+        "date": "2027-03-13",
+        "details": {
+          "FP1": "2027-03-12T19:15:00Z",
+          "FP2": "2027-03-13T10:30:00Z",
+          "Qualifying": "2027-03-13T13:00:00Z",
+          "Race": "2027-03-13T18:00:00Z"
+        }
+      },
+      {
+        "round": 5,
+        "name": "Sanya E-Prix",
+        "date": "2027-04-03",
+        "details": {
+          "FP1": null,
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 6,
+        "name": "Jeddah E-Prix",
+        "date": "2027-04-16",
+        "details": {
+          "FP1": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 7,
+        "name": "Jeddah E-Prix",
+        "date": "2027-04-17",
+        "details": {
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 8,
+        "name": "Monaco E-Prix",
+        "date": "2027-05-01",
+        "details": {
+          "FP1": "2027-05-01T05:30:00Z",
+          "Qualifying": "2027-05-01T08:00:00Z",
+          "Race": "2027-05-01T13:00:00Z"
+        }
+      },
+      {
+        "round": 9,
+        "name": "Monaco E-Prix",
+        "date": "2027-05-02",
+        "details": {
+          "FP2": "2027-05-02T05:30:00Z",
+          "Qualifying": "2027-05-02T08:00:00Z",
+          "Race": null
+        }
+      },
+      {
+        "round": 10,
+        "name": "Berlin E-Prix",
+        "date": "2027-05-08",
+        "details": {
+          "FP1": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 11,
+        "name": "Berlin E-Prix",
+        "date": "2027-05-09",
+        "details": {
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 12,
+        "name": "London E-Prix",
+        "date": "2027-05-29",
+        "details": {
+          "FP1": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 13,
+        "name": "London E-Prix",
+        "date": "2027-05-30",
+        "details": {
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 14,
+        "name": "Zandvoort E-Prix",
+        "date": "2027-06-18",
+        "details": {
+          "FP1": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 15,
+        "name": "Zandvoort E-Prix",
+        "date": "2027-06-19",
+        "details": {
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 16,
+        "name": "Madrid E-Prix",
+        "date": "2027-06-26",
+        "details": {
+          "FP1": "2027-06-26T07:30:00Z",
+          "Qualifying": "2027-06-26T10:00:00Z",
+          "Race": "2027-06-26T15:00:00Z"
+        }
+      },
+      {
+        "round": 17,
+        "name": "Madrid E-Prix",
+        "date": "2027-06-27",
+        "details": {
+          "FP2": "2027-06-27T07:30:00Z",
+          "Qualifying": "2027-06-27T10:00:00Z",
+          "Race": null
+        }
+      },
+      {
+        "round": 18,
+        "name": "Shanghai E-Prix",
+        "date": "2027-07-10",
+        "details": {
+          "FP1": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 19,
+        "name": "Shanghai E-Prix",
+        "date": "2027-07-11",
+        "details": {
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 20,
+        "name": "Tokyo E-Prix",
+        "date": "2027-07-24",
+        "details": {
+          "FP1": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      },
+      {
+        "round": 21,
+        "name": "Tokyo E-Prix",
+        "date": "2027-07-25",
+        "details": {
+          "FP2": null,
+          "Qualifying": null,
+          "Race": null
+        }
+      }
+    ]
+  }
+}

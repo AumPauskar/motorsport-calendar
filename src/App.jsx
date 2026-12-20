@@ -21,7 +21,12 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import raceData from '../data.json';
+const seasonModules = import.meta.glob('../data/*.json', { eager: true, import: 'default' });
+const raceData = Object.fromEntries(
+  Object.entries(seasonModules)
+    .map(([path, season]) => [path.split('/').pop().replace(/\.json$/i, ''), season])
+    .filter(([year]) => /^\d{4}$/.test(year))
+);
 import './styles.css';
 import SettingsPageView, { StyledDropdown } from './SettingsPage.jsx';
 import ThisWeek, { getAllWeekSessions, ScreenshotButton } from './ThisWeek.jsx';
@@ -886,7 +891,7 @@ function RaceWeekendSection({ title, rounds, onSelect, elapsed = false, emptyMes
         <EmptyState className="glass-empty-state">
           <span>◎</span>
           <h3>{emptyMessage}</h3>
-          <p>{elapsed ? 'Completed race weekends will appear here.' : 'Add rounds to data.json to see them here.'}</p>
+          <p>{elapsed ? 'Completed race weekends will appear here.' : 'Add rounds to data/<year>.json to see them here.'}</p>
         </EmptyState>
       )}
     </section>
