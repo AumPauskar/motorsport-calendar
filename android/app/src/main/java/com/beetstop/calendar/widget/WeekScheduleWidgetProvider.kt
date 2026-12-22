@@ -6,7 +6,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.view.View
 import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
 import com.beetstop.calendar.R
 import com.beetstop.calendar.data.RaceRepository
 import com.beetstop.calendar.data.SettingsStore
@@ -14,6 +16,7 @@ import com.beetstop.calendar.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.time.Instant
 
 class WeekScheduleWidgetProvider : AppWidgetProvider() {
 
@@ -25,16 +28,19 @@ class WeekScheduleWidgetProvider : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action == WidgetUpdater.ACTION_REFRESH_WIDGETS) {
-            val pendingResult = goAsync()
-            CoroutineScope(Dispatchers.IO).launch {
-                try {
-                    RaceRepository.syncFromGitHubPages(context, force = true)
-                    WidgetUpdater.updateAll(context)
-                } finally {
-                    pendingResult.finish()
+        when (intent.action) {
+            WidgetUpdater.ACTION_REFRESH_WIDGETS -> {
+                val pendingResult = goAsync()
+                CoroutineScope(Dispatchers.IO).launch {
+                    try {
+                        RaceRepository.syncFromGitHubPages(context, force = true)
+                        WidgetUpdater.updateAll(context)
+                    } finally {
+                        pendingResult.finish()
+                    }
                 }
             }
+            WidgetUpdater.ACTION_BOUNDARY_UPDATE -> WidgetUpdater.updateAll(context)
         }
     }
 
@@ -46,13 +52,54 @@ class WeekScheduleWidgetProvider : AppWidgetProvider() {
 
     companion object {
         fun updateWidget(context: Context, manager: AppWidgetManager, appWidgetId: Int) {
-            val filter = SettingsStore.getWidgetSeries(context, appWidgetId)
+            val settings = SettingsStore.load(context)
+            val config = SettingsStore.getWidgetConfig(context, appWidgetId)
+            val seasons = RaceRepository.loadCachedSeasons(context, settings.effectiveZoneId)
+            val (agendaItems, isRolledOver) = WidgetTargetResolver.resolveAgenda(
+                config = config,
+                seasons = seasons,
+                now = Instant.now(),
+                zoneId = settings.effectiveZoneId,
+            )
+
             val views = RemoteViews(context.packageName, R.layout.widget_week_schedule)
 
-            views.setTextViewText(
-                R.id.weekWidgetFilterLabel,
-                filter ?: context.getString(R.string.all_championships),
+            // Apply surface & accent theme
+            val rootBg = when (config.accentStyle) {
+                AccentStyle.CLEAR -> R.drawable.bg_widget_surface_clear
+                else -> R.drawable.bg_widget_surface
+            }
+            views.setInt(R.id.weekWidgetRoot, "setBackgroundResource", rootBg)
+
+            val titleLabel = when (config.mode) {
+                WidgetMode.NEXT_SESSION -> "THIS WEEK"
+                WidgetMode.NEXT_COMPETITIVE -> "COMPETITIVE"
+                WidgetMode.NEXT_RACE -> "RACES"
+                WidgetMode.CUSTOM_EVENT -> "PINNED"
+            }
+            views.setTextViewText(R.id.weekWidgetTitle, titleLabel)
+            views.setInt(
+                R.id.weekWidgetTitle,
+                "setBackgroundResource",
+                if (config.accentStyle == AccentStyle.YELLOW) R.drawable.bg_widget_pill_yellow else R.drawable.bg_widget_pill_subtle,
             )
+            views.setTextColor(
+                R.id.weekWidgetTitle,
+                ContextCompat.getColor(
+                    context,
+                    if (config.accentStyle == AccentStyle.YELLOW) R.color.widget_pill_yellow_fg else R.color.widget_pill_subtle_fg,
+                ),
+            )
+
+            views.setTextViewText(R.id.weekWidgetFilterLabel, config.scopeLabel())
+
+            if (config.showYearOnRollover && isRolledOver) {
+                val nextYear = agendaItems.firstOrNull()?.year.orEmpty()
+                views.setViewVisibility(R.id.weekWidgetYearPill, if (nextYear.isNotEmpty()) View.VISIBLE else View.GONE)
+                views.setTextViewText(R.id.weekWidgetYearPill, nextYear)
+            } else {
+                views.setViewVisibility(R.id.weekWidgetYearPill, View.GONE)
+            }
 
             // Attach RemoteViewsService adapter for the scrollable session list
             val serviceIntent = Intent(context, WeekScheduleWidgetService::class.java).apply {
@@ -88,7 +135,7 @@ class WeekScheduleWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.weekWidgetRefreshBtn, refreshPending)
 
-            // Row click template (filled by WeekScheduleWidgetService)
+            // Row click template (explicit Intent for Android 14+ mutable PendingIntent requirement)
             val rowTemplate = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             }

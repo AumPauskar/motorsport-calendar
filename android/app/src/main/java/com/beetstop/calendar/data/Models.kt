@@ -64,6 +64,15 @@ data class SessionWithRound(
     val session: RaceSession,
     val round: RaceRound,
     val series: String,
+    val year: String = "",
+)
+
+data class WidgetTarget(
+    val item: SessionWithRound,
+    val isLive: Boolean,
+    val isRolledOver: Boolean,
+    val isCustom: Boolean,
+    val currentYear: String,
 )
 
 data class SyncResult(

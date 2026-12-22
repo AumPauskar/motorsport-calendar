@@ -2,6 +2,7 @@ package com.beetstop.calendar.data
 
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
+import com.beetstop.calendar.widget.WidgetConfig
 import java.time.ZoneId
 
 data class AppSettings(
@@ -35,6 +36,7 @@ object SettingsStore {
     private const val KEY_MANUAL_TIMEZONE = "manual_timezone"
     private const val KEY_LAST_SYNC_MS = "last_sync_ms"
     private const val KEY_WIDGET_SERIES_PREFIX = "widget_series_"
+    private const val KEY_WIDGET_CONFIG_PREFIX = "widget_config_"
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -81,18 +83,41 @@ object SettingsStore {
         prefs(context).edit().putLong(KEY_LAST_SYNC_MS, epochMs).apply()
     }
 
+    /** Full per-widget customization config (with migration from legacy single-series pref). */
+    fun getWidgetConfig(context: Context, appWidgetId: Int): WidgetConfig {
+        val p = prefs(context)
+        val raw = p.getString("$KEY_WIDGET_CONFIG_PREFIX$appWidgetId", null)
+        WidgetConfig.fromJson(raw)?.let { return it }
+
+        val legacySeries = p.getString("$KEY_WIDGET_SERIES_PREFIX$appWidgetId", null)?.takeIf { it.isNotBlank() }
+        return if (legacySeries != null) {
+            WidgetConfig(championships = setOf(legacySeries))
+        } else {
+            WidgetConfig()
+        }
+    }
+
+    fun setWidgetConfig(context: Context, appWidgetId: Int, config: WidgetConfig) {
+        prefs(context).edit()
+            .putString("$KEY_WIDGET_CONFIG_PREFIX$appWidgetId", config.toJson())
+            .remove("$KEY_WIDGET_SERIES_PREFIX$appWidgetId")
+            .apply()
+    }
+
     /** null or blank means "All championships" */
     fun getWidgetSeries(context: Context, appWidgetId: Int): String? =
-        prefs(context).getString("$KEY_WIDGET_SERIES_PREFIX$appWidgetId", null)?.takeIf { it.isNotBlank() }
+        getWidgetConfig(context, appWidgetId).championships.firstOrNull()
 
     fun setWidgetSeries(context: Context, appWidgetId: Int, series: String?) {
-        prefs(context).edit().apply {
-            if (series.isNullOrBlank()) remove("$KEY_WIDGET_SERIES_PREFIX$appWidgetId")
-            else putString("$KEY_WIDGET_SERIES_PREFIX$appWidgetId", series)
-        }.apply()
+        val current = getWidgetConfig(context, appWidgetId)
+        val next = current.copy(championships = if (series.isNullOrBlank()) emptySet() else setOf(series))
+        setWidgetConfig(context, appWidgetId, next)
     }
 
     fun removeWidgetConfig(context: Context, appWidgetId: Int) {
-        prefs(context).edit().remove("$KEY_WIDGET_SERIES_PREFIX$appWidgetId").apply()
+        prefs(context).edit()
+            .remove("$KEY_WIDGET_SERIES_PREFIX$appWidgetId")
+            .remove("$KEY_WIDGET_CONFIG_PREFIX$appWidgetId")
+            .apply()
     }
 }

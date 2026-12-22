@@ -282,9 +282,13 @@ class MainActivity : AppCompatActivity() {
     private fun handleLaunchIntent(intent: Intent?) {
         if (intent == null) return
         val openPage = intent.getStringExtra(EXTRA_OPEN_PAGE)
+        val openYear = intent.getStringExtra(EXTRA_OPEN_YEAR)
         val openSeries = intent.getStringExtra(EXTRA_OPEN_SERIES)
         val openRoundId = intent.getStringExtra(EXTRA_OPEN_ROUND_ID)
 
+        if (!openYear.isNullOrBlank() && seasons.containsKey(openYear)) {
+            selectedYear = openYear
+        }
         if (!openSeries.isNullOrBlank() && seasons[selectedYear]?.championships?.containsKey(openSeries) == true) {
             selectedSeries = openSeries
         }
@@ -922,6 +926,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_OPEN_PAGE = "open_page"
+        const val EXTRA_OPEN_YEAR = "open_year"
         const val EXTRA_OPEN_SERIES = "open_series"
         const val EXTRA_OPEN_ROUND_ID = "open_round_id"
     }

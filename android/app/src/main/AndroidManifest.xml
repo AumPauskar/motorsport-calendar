@@ -51,6 +51,7 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.beetstop.calendar.ACTION_REFRESH_WIDGETS" />
+                <action android:name="com.beetstop.calendar.ACTION_BOUNDARY_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -65,6 +66,7 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.beetstop.calendar.ACTION_REFRESH_WIDGETS" />
+                <action android:name="com.beetstop.calendar.ACTION_BOUNDARY_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

@@ -10,8 +10,8 @@ android {
         applicationId = "com.beetstop.calendar"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
+        versionName = (project.findProperty("versionName") as String?) ?: "1.0"
 
         // Only source of schedule data: GitHub Pages
         buildConfigField(
@@ -19,6 +19,20 @@ android {
             "DATA_BASE_URL",
             "\"https://aumpauskar.github.io/motorsport-calendar/data/\"",
         )
+    }
+
+    val releaseKeystorePath = System.getenv("KEYSTORE_FILE")
+    val hasReleaseKeystore = !releaseKeystorePath.isNullOrBlank() && file(releaseKeystorePath).exists()
+
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = file(releaseKeystorePath!!)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
     }
 
     buildFeatures {
@@ -30,6 +44,13 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            // Use the configured release keystore in CI when provided; fall back to debug
+            // signing so GitHub Release APKs remain directly installable with zero setup.
+            signingConfig = if (hasReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

@@ -7,7 +7,7 @@
     android:orientation="vertical"
     android:padding="@dimen/widget_padding">
 
-    <!-- Top row: Status pill + series badge + refresh -->
+    <!-- Top row: Status pill + series badge + rollover year + round + refresh -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -19,28 +19,58 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_widget_pill_yellow"
-            android:letterSpacing="0.06"
-            android:paddingHorizontal="9dp"
+            android:letterSpacing="0.05"
+            android:paddingHorizontal="8dp"
             android:paddingVertical="3dp"
             android:text="NEXT"
             android:textColor="@color/widget_pill_yellow_fg"
-            android:textSize="10sp"
+            android:textSize="9sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widgetSeriesPill"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="5dp"
             android:background="@drawable/bg_widget_pill_subtle"
             android:ellipsize="end"
             android:maxLines="1"
-            android:paddingHorizontal="8dp"
+            android:paddingHorizontal="7dp"
             android:paddingVertical="3dp"
             android:text="F1"
             android:textColor="@color/widget_pill_subtle_fg"
-            android:textSize="10sp"
+            android:textSize="9sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widgetRoundPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:background="@drawable/bg_widget_pill_subtle"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="3dp"
+            android:text="RD 01"
+            android:textColor="@color/widget_pill_subtle_fg"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widgetYearPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:background="@drawable/bg_widget_pill_subtle"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="3dp"
+            android:text="2027"
+            android:textColor="@color/widget_accent"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <TextView
             android:layout_width="0dp"
@@ -49,10 +79,10 @@
 
         <ImageView
             android:id="@+id/widgetRefreshBtn"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
             android:contentDescription="@string/refresh"
-            android:padding="5dp"
+            android:padding="4dp"
             android:src="@drawable/ic_refresh"
             android:tint="@color/widget_text_secondary" />
     </LinearLayout>
@@ -67,9 +97,10 @@
         android:paddingTop="6dp">
 
         <FrameLayout
+            android:id="@+id/widgetAccentBar"
             android:layout_width="4dp"
             android:layout_height="match_parent"
-            android:layout_marginVertical="4dp"
+            android:layout_marginVertical="3dp"
             android:background="@drawable/bg_yellow_bar" />
 
         <LinearLayout
@@ -103,13 +134,14 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Footer date/time + countdown -->
+    <!-- Footer date/time + countdown / live Chronometer -->
     <LinearLayout
+        android:id="@+id/widgetFooter"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingTop="6dp">
+        android:paddingTop="5dp">
 
         <TextView
             android:id="@+id/widgetDateTime"
@@ -125,9 +157,22 @@
             android:id="@+id/widgetCountdown"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
             android:fontFamily="monospace"
             android:textColor="@color/widget_accent"
             android:textSize="12sp"
             android:textStyle="bold" />
+
+        <Chronometer
+            android:id="@+id/widgetChronometer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:countDown="true"
+            android:fontFamily="monospace"
+            android:textColor="@color/widget_accent"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

@@ -106,20 +106,72 @@ object ScheduleUtils {
         return groups.map { (name, children) -> ChampionshipGroup(name, children) }
     }
 
+    // Competitive: Qualifying, Q1/Q2, Sprint Qualifying, Hyperpole, Superpole,
+    // Top Ten Shootout, Sprint, Superpole Race, Race, Feature/Opening/Reverse Grid Race, E-Prix
+    val COMPETITIVE_SESSION_REGEX = Regex(
+        "(quali|hyperpole|superpole|shootout|sprint|race|e-prix(?!unleashed))",
+        RegexOption.IGNORE_CASE,
+    )
+
+    // Race only: excludes Qualifying / Sprint Qualifying / E-PrixUnleashed / Practice / Warm Up
+    val RACE_SESSION_REGEX = Regex(
+        "^(.*_)?race(_\\d+)?$|^e-prix$|^superpole_race$",
+        RegexOption.IGNORE_CASE,
+    )
+
+    fun isCompetitiveSession(session: RaceSession): Boolean =
+        COMPETITIVE_SESSION_REGEX.containsMatchIn(session.name)
+
+    fun isRaceSession(session: RaceSession): Boolean =
+        RACE_SESSION_REGEX.matches(session.name.trim())
+
     fun getAllSessions(season: RaceSeason?, seriesFilter: String? = null): List<SessionWithRound> {
+        if (season == null) return emptyList()
+        val filters = if (seriesFilter.isNullOrBlank()) emptySet() else setOf(seriesFilter)
+        return getAllSessions(season, filters)
+    }
+
+    fun getAllSessions(season: RaceSeason?, seriesFilters: Set<String>): List<SessionWithRound> {
         if (season == null) return emptyList()
         return season.championships.values.flatMap { champ ->
             champ.rounds.flatMap { round ->
                 round.sessions.map { session ->
-                    SessionWithRound(session, round, round.series)
+                    SessionWithRound(session, round, round.series, season.year)
                 }
             }
         }.filter { item ->
-            seriesFilter.isNullOrBlank() ||
-                item.series.equals(seriesFilter, ignoreCase = true) ||
-                item.round.parentSeries.equals(seriesFilter, ignoreCase = true)
+            seriesFilters.isEmpty() ||
+                seriesFilters.any { f ->
+                    item.series.equals(f, ignoreCase = true) ||
+                        item.round.parentSeries.equals(f, ignoreCase = true)
+                }
         }
     }
+
+    /**
+     * Collects sessions across all cached seasons where year >= minYear, sorted ascending
+     * by year and start instant so widgets automatically roll over into next year.
+     */
+    fun getAllSessionsAcrossYears(
+        seasons: Map<String, RaceSeason>,
+        minYear: Int,
+        seriesFilters: Set<String> = emptySet(),
+    ): List<SessionWithRound> =
+        seasons.entries
+            .filter { (year, _) -> (year.toIntOrNull() ?: 0) >= minYear }
+            .sortedBy { (year, _) -> year.toIntOrNull() ?: 0 }
+            .flatMap { (_, season) -> getAllSessions(season, seriesFilters) }
+            .sortedWith(
+                compareBy<SessionWithRound> { it.session.instant?.toEpochMilli() ?: Long.MAX_VALUE }
+                    .thenBy { it.year },
+            )
+
+    fun getAllChampionshipNames(seasons: Map<String, RaceSeason>, minYear: Int): List<String> =
+        seasons.entries
+            .filter { (year, _) -> (year.toIntOrNull() ?: 0) >= minYear }
+            .sortedBy { (year, _) -> year.toIntOrNull() ?: 0 }
+            .flatMap { (_, season) -> season.championships.keys }
+            .distinct()
 
     fun getWeekWindow(now: Instant, zoneId: ZoneId, weekOffset: Int): Pair<Instant, Instant> {
         val today = now.atZone(zoneId).toLocalDate()
@@ -159,6 +211,42 @@ object ScheduleUtils {
             days > 0 -> "${days}d ${hours}h ${mins}m"
             hours > 0 -> "${hours}h ${mins}m"
             else -> "${mins}m ${remSecs.toString().padStart(2, '0')}s"
+        }
+    }
+
+    fun formatCompactCountdown(target: Instant, now: Instant): String {
+        val secs = Duration.between(now, target).seconds
+        if (secs <= 0) return "Now"
+        val days = secs / 86_400
+        val hours = (secs % 86_400) / 3_600
+        val mins = (secs % 3_600) / 60
+        return when {
+            days > 0 -> "${days}d ${hours}h"
+            hours > 0 -> "${hours}h ${mins}m"
+            else -> "${mins.coerceAtLeast(1)}m"
+        }
+    }
+
+    fun formatRelativeCountdown(target: Instant, now: Instant, settings: AppSettings): String {
+        val zone = settings.effectiveZoneId
+        val targetDate = target.atZone(zone).toLocalDate()
+        val today = now.atZone(zone).toLocalDate()
+        val dayDiff = java.time.temporal.ChronoUnit.DAYS.between(today, targetDate)
+        val time = formatTime(target, isDateOnly = false, settings = settings)
+        return when {
+            dayDiff == 0L -> "Today · $time"
+            dayDiff == 1L -> "Tomorrow · $time"
+            dayDiff in 2..6 -> "${DateTimeFormatter.ofPattern("EEE", Locale.getDefault()).format(target.atZone(zone))} · $time"
+            else -> "${formatShortDate(target, settings)} · $time"
+        }
+    }
+
+    fun getSessionEndInstant(session: RaceSession): Instant? {
+        val start = session.instant ?: return null
+        return when {
+            session.isDateOnly -> start.plus(Duration.ofHours(24))
+            session.durationMinutes != null -> start.plus(Duration.ofMinutes(session.durationMinutes.toLong()))
+            else -> start.plus(Duration.ofHours(1))
         }
     }
 
