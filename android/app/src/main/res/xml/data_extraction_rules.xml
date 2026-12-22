@@ -2,6 +2,5 @@
 <data-extraction-rules>
     <cloud-backup>
         <include domain="sharedpref" path="beetstop_settings.xml" />
-        <exclude domain="file" path="season_cache/" />
     </cloud-backup>
 </data-extraction-rules>
