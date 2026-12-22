@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Beetstop Yellow Flair (matches brand color #f6c90e) -->
+    <color name="brand_yellow">#F6C90E</color>
+    <color name="brand_yellow_deep">#725C00</color>
+    <color name="brand_ink">#141413</color>
+    <color name="live_red">#E53935</color>
+    <color name="live_red_container">#FFDAD6</color>
+    <color name="on_live_red_container">#410002</color>
+
+    <!-- Light Material 3 Palette with subtle yellow tint -->
+    <color name="md_theme_primary">#725C00</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#F6C90E</color>
+    <color name="md_theme_onPrimaryContainer">#1C1800</color>
+
+    <color name="md_theme_secondary">#665E40</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#F5E49F</color>
+    <color name="md_theme_onSecondaryContainer">#201B04</color>
+
+    <color name="md_theme_tertiary">#426650</color>
+    <color name="md_theme_onTertiary">#FFFFFF</color>
+
+    <color name="md_theme_background">#F6F5F0</color>
+    <color name="md_theme_onBackground">#141413</color>
+
+    <color name="md_theme_surface">#F6F5F0</color>
+    <color name="md_theme_onSurface">#141413</color>
+    <color name="md_theme_surfaceVariant">#EBE7DA</color>
+    <color name="md_theme_onSurfaceVariant">#59554A</color>
+
+    <color name="md_theme_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md_theme_surfaceContainerLow">#F1EFE8</color>
+    <color name="md_theme_surfaceContainer">#ECE9E0</color>
+    <color name="md_theme_surfaceContainerHigh">#E6E2D7</color>
+    <color name="md_theme_surfaceContainerHighest">#DFDBD0</color>
+
+    <color name="md_theme_outline">#858074</color>
+    <color name="md_theme_outlineVariant">#D3CEC0</color>
+
+    <!-- Widget Light Surfaces -->
+    <color name="widget_bg">#FFFDF5</color>
+    <color name="widget_bg_stroke">#E5DFC8</color>
+    <color name="widget_text_primary">#141413</color>
+    <color name="widget_text_secondary">#5F5B50</color>
+    <color name="widget_accent">#725C00</color>
+    <color name="widget_pill_yellow_bg">#F6C90E</color>
+    <color name="widget_pill_yellow_fg">#141413</color>
+    <color name="widget_pill_subtle_bg">#EFECE0</color>
+    <color name="widget_pill_subtle_fg">#2B2922</color>
+    <color name="widget_divider">#E6E2D4</color>
+    <color name="widget_row_highlight">#FFF6CC</color>
+</resources>
