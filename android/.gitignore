@@ -1,0 +1,33 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Generated build output
+build/
+app/build/
+
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+gradle/gradle-daemon-jvm.properties
+
+# Local machine configuration (contains your SDK path)
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys & keystores (never commit)
+*.jks
+*.keystore
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
